@@ -12,11 +12,11 @@ g('banana','Banana','Frutas','banana','banana'),
 s('grape','Uva','Frutas','uva','Duas mãos em pinça, outros dedos abertos','Boca','Uma mão se aproxima da boca'),
 s('watermelon','Melancia','Frutas','melancia','Duas mãos como se segurassem uma fatia','Diante da boca','Deslocamento lateral','Movimento de boca associado'),
 s('cat','Gato','Animais','gato',undefined,'Perto do nariz','Movimento bilateral semelhante a bigodes'),
-entry('dog','Cachorro','Animais','https://commons.wikimedia.org/wiki/File:Libras-cachorro.ogv','Fred Maranhão / Wikimedia Commons, CC BY-SA 3.0'),
+entry('dog','Cachorro','Animais','https://commons.wikimedia.org/wiki/File:Libras-cachorro.ogv','Fred Maranhão / Wikimedia Commons, CC BY-SA 3.0','https://upload.wikimedia.org/wikipedia/commons/d/d3/Libras-cachorro.ogv'),
 s('blue','Azul','Cores','azul','Pinça indicador e polegar, demais dedos fechados',undefined,'Abrir e fechar a pinça'),
 g('classroom','Sala de aula','Escola','sala-de-aula'),g('eraser','Borracha','Objetos','borracha'),g('hello','Oi','Cumprimentos','oi','oi'),g('welcome','Bem-vindo','Cumprimentos','bem-vindo','bem_vindo'),g('happy','Feliz','Emoções','feliz1'),s('computer','Informática','Tecnologia','informatica'),
 ];
-export const letters:Sign[]=[s('A','A','Alfabeto','letra-a'),g('P','P','Alfabeto','p','p'),g('N','N','Alfabeto','n','n'),g('C','C','Alfabeto','c-993'),g('J','J','Alfabeto','j'),s('Z','Z','Alfabeto','letra-z',undefined,undefined,'Traçar Z no ar')];
+export const letters:Sign[]=[s('A','A','Alfabeto','letra-a'),g('P','P','Alfabeto','p','p'),g('N','N','Alfabeto','n','n'),g('C','C','Alfabeto','c-993'),g('J','J','Alfabeto','j','j'),s('Z','Z','Alfabeto','letra-z',undefined,undefined,'Traçar Z no ar')];
 export const categories:Category[]=['Animais','Frutas','Cores','Escola','Objetos','Cumprimentos','Emoções','Tecnologia','Alfabeto'];
 export const catalog=[...signs,...letters];
 export const welcome=signs.find(s=>s.id==='welcome')!;

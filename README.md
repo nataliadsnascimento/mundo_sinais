@@ -75,3 +75,32 @@ tests/                testes unitários
 ## Verificação realizada e limites
 
 A execução em ambiente de geração foi limitada: não havia acesso ao registro npm, nem às mídias externas. O TypeScript disponível transpôs os módulos; testes de navegador Chromium foram executados em uma página isolada com um runtime React 16 disponível localmente (adaptador de teste para Fragment), sem navegar para o servidor Vite. Foram concluídos os quatro desafios em mediação, verificadas escrita de progresso em armazenamento simulado, biblioteca, desbloqueio e layout em 390 px. A compilação oficial React 18 + Vite, IndexedDB real, vídeos reais e tela cheia não foram verificadas neste ambiente. Rode `npm install`, `npm run build` e `npm test` na sua máquina e faça o teste com a intérprete. A lista de verificação está em `docs/VALIDACAO.md`.
+
+## Atualização: vídeos reais e VLibras
+
+A biblioteca agora oferece consulta ao widget oficial do VLibras em uma página separada (para não revelar respostas durante os desafios). Requer internet. Abra o botão flutuante, selecione a palavra ou consulte o dicionário. O avatar da ferramenta não é a Luna.
+
+Para preparar vídeos locais, execute com Node 18+ e conexão à internet:
+
+```bash
+npm run sinais -- --baixar
+```
+
+Execute somente se autorizado a baixar os materiais das fontes. O script consulta as referências conhecidas do GoiásLibras/INES, Wikimedia Commons e o índice V-LIBRASIL (UFPE) publicado no repositório de pesquisa https://github.com/DavidVinicius/concatenating-videos-for-sign-language-translation. Usa correspondência exata de termos, sem substituir automaticamente palavras ambíguas. Não garante disponibilidade de todas as entradas. Os arquivos baixados ficam em `revisao-sinais/`, fora da aplicação. Alguns vídeos de pesquisa têm o termo escrito no quadro; não aprove para quizzes se revelarem a resposta. Confira a execução, variante linguística (preferencialmente de Pernambuco), permissão de uso e ausência de legendas reveladoras. Depois ative apenas IDs aprovados:
+
+```bash
+npm run sinais -- --ativar banana dog J
+```
+
+O exemplo não declara os três sinais previamente revisados: substitua pelos IDs que efetivamente aprovou. `npm run sinais` lista os IDs. O script gera `public/signs/approved.json` e copia os vídeos aprovados; recarregue a página. Os jogos usam esses vídeos automaticamente, inclusive sem internet. Importações anteriores pela biblioteca têm prioridade. Arquivos de terceiros estão no `.gitignore`; não os publique sem autorização. A consulta automática pode falhar por indisponibilidade das fontes. Nesse caso, importe material autorizado pela interface.
+
+Referências: https://www.vlibras.gov.br/doc/widget/installation/webpageintegration.html ; https://libras.cin.ufpe.br/ ; https://goiaslibras.educacao.go.gov.br/ ; https://commons.wikimedia.org/wiki/File:Libras-cachorro.ogv (Fred Maranhão, CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/).
+
+## Atualização: avatar VLibras integrado aos desafios
+
+O jogo usa por padrão o avatar 3D oficial, com consulta direta ao dicionário nacional de sinais. Não é mais necessário executar `npm run sinais -- --baixar` para tentar usar o avatar. Os vídeos existentes continuam disponíveis pelo botão **Usar vídeo local / mediação** ou ao desativar **Avatar VLibras** nas configurações.
+
+- Execute `npm run dev` e abra a biblioteca ou um desafio.
+- Aguarde o carregamento e pressione Reproduzir. Selecione Hosana, Ícaro ou Guga, velocidade, pausa e repetição.
+- Para diagnóstico do dicionário: `node scripts/verificar-vlibras.mjs`.
+- Leia [docs/VLIBRAS.md](docs/VLIBRAS.md) para fontes, arquitetura, testes e limitações. A reprodução real e a revisão linguística precisam ser verificadas no seu navegador.

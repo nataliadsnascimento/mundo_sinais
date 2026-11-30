@@ -3,3 +3,10 @@ dist/
 .vite/
 *.log
 .DS_Store
+
+# Vídeos de terceiros: não publicar sem autorização
+revisao-sinais/
+public/signs/approved.json
+public/signs/*.mp4
+public/signs/*.webm
+public/signs/*.ogv

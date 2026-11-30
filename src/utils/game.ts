@@ -1,6 +1,6 @@
 import {Progress,Settings,Sign} from '../types';
 export const defaultProgress:Progress={xp:0,correct:0,streak:0,best:0,phases:{},studied:[],history:[]};
-export const defaultSettings:Settings={text:true,contrast:false,reduce:false,presentation:false,side:'right',speed:1,mediated:true,remote:true};
+export const defaultSettings:Settings={text:true,contrast:false,reduce:false,presentation:false,side:'right',speed:1,mediated:true,remote:true,vlibras:true};
 export function shuffle<T>(arr:readonly T[],random=Math.random):T[]{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 export function choices(target:Sign,pool:Sign[]):Sign[]{const related=shuffle(pool.filter(x=>x.id!==target.id&&x.category===target.category));const rest=shuffle(pool.filter(x=>x.id!==target.id&&x.category!==target.category));return shuffle([target,...[...related,...rest].slice(0,3)]);}
 export function level(xp:number){return Math.floor(xp/100)+1;}
