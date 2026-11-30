@@ -112,3 +112,9 @@ O jogo usa por padrão o avatar 3D oficial, com consulta direta ao dicionário n
 - O catálogo consulta a árvore oficial na abertura e inclui novos termos de tecnologia somente se houver verbete completo. Se a consulta falhar, usa os 17 verbetes anteriormente encontrados pelo educador. A primeira fase de Descubra o sinal e as missões de memória/dupla priorizam tecnologia quando há itens suficientes.
 - `node scripts/verificar-vlibras.mjs` lista os candidatos encontrados e ausentes. A disponibilidade não valida o sentido de homônimos como Mouse e Monitor; confira com a intérprete antes da atividade.
 - Não é preciso apagar o progresso nem baixar vídeos novamente.
+
+### Expansão do alfabeto e hardware
+
+A biblioteca apresenta A–Z em ordem alfabética. Letras não confirmadas são identificadas e podem receber vídeos revisados; para preservar o movimento, a importação de letras exige vídeo. Apenas verbetes encontrados no dicionário entram nos novos desafios (em modo offline, mantém-se o catálogo anterior).
+
+São 32 candidatos de tecnologia, além de Informática, com ilustrações próprias. Os candidatos não encontrados são omitidos da biblioteca e dos jogos. Consulte `node scripts/verificar-vlibras.mjs` para ver a cobertura real. A existência de um verbete não garante a acepção técnica; confira com uma pessoa fluente em Libras antes da aula. Referência complementar: [InfoLibras IFBA](https://infolibras.ifbaseabra.edu.br/sinais?categoria_id=1).

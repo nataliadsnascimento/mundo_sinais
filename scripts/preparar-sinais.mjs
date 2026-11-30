@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const review=resolve(root,'revisao-sinais'), dest=resolve(root,'public/signs');
 const args=process.argv.slice(2);
-const labels={apple:'Maçã',banana:'Banana',grape:'Uva',watermelon:'Melancia',cat:'Gato',dog:'Cachorro',blue:'Azul',eraser:'Borracha',hello:'Oi',happy:'Feliz',computer:'Informática',A:'Letra A',P:'Letra P',N:'Letra N',C:'Letra C',J:'Letra J',Z:'Letra Z'};
+const labels={...Object.fromEntries(Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ',letter=>[letter,'Letra '+letter])),apple:'Maçã',banana:'Banana',grape:'Uva',watermelon:'Melancia',cat:'Gato',dog:'Cachorro',blue:'Azul',eraser:'Borracha',hello:'Oi',happy:'Feliz',computer:'Informática',A:'Letra A',P:'Letra P',N:'Letra N',C:'Letra C',J:'Letra J',Z:'Letra Z'};
 const gov='https://goiaslibras.educacao.go.gov.br/';
 const index='https://raw.githubusercontent.com/DavidVinicius/concatenating-videos-for-sign-language-translation/main/v-librasil.json';
 const ufpe='https://libras.cin.ufpe.br/';

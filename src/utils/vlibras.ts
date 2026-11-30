@@ -15,9 +15,11 @@ export function candidates(sign:Pick<Sign,'id'|'word'|'category'>):string[]{
   if(sign.id.startsWith('instruction-'))return [];
   const original=sign.word.toUpperCase().normalize('NFC');
   const plain=original.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  // Somente sinônimos técnicos específicos; não usar termos genéricos como "fonte" ou "memória".
+  const aliases:Record<string,string[]>={harddrive:['DISCO RÍGIDO','DISCO RIGIDO','HARD DISK'],usb:['PENDRIVE','PEN-DRIVE'],gpu:['PLACA GRÁFICA','PLACA GRAFICA'],headphones:['FONES DE OUVIDO'],case:['GABINETE DE COMPUTADOR'],laptop:['LAPTOP'],networkcable:['CABO ETHERNET'],ssd:['UNIDADE DE ESTADO SÓLIDO','UNIDADE DE ESTADO SOLIDO']};
   const variants=(s:string)=>[s,s.replace(/ /g,'-'),s.replace(/ /g,'_')];
   // For letters prefer explicit dictionary entries; bare letters are manual alphabet entries.
-  return [...new Set(sign.category==='Alfabeto'?[`LETRA-${original}`,`LETRA_${original}`,`LETRA ${original}`,original]:[...variants(original),...variants(plain)])];
+  return [...new Set(sign.category==='Alfabeto'?[`LETRA-${original}`,`LETRA_${original}`,`LETRA ${original}`,original]:[...variants(original),...variants(plain),...(aliases[sign.id]??[]).flatMap(variants)])];
 }
 let dictionary:Promise<TrieNode>|undefined;
 export function loadDictionary():Promise<TrieNode>{

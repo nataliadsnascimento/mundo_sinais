@@ -16,15 +16,19 @@ entry('dog','Cachorro','Animais','https://commons.wikimedia.org/wiki/File:Libras
 s('blue','Azul','Cores','azul','Pinça indicador e polegar, demais dedos fechados',undefined,'Abrir e fechar a pinça'),
 g('eraser','Borracha','Objetos','borracha'),g('hello','Oi','Cumprimentos','oi','oi'),g('happy','Feliz','Emoções','feliz1'),s('computer','Informática','Tecnologia','informatica'),
 ];
-export const letters:Sign[]=[s('A','A','Alfabeto','letra-a'),g('P','P','Alfabeto','p','p'),g('N','N','Alfabeto','n','n'),g('C','C','Alfabeto','c-993'),g('J','J','Alfabeto','j','j'),s('Z','Z','Alfabeto','letra-z',undefined,undefined,'Traçar Z no ar')];
+const knownLetters:Sign[]=[s('A','A','Alfabeto','letra-a'),g('P','P','Alfabeto','p','p'),g('N','N','Alfabeto','n','n'),g('C','C','Alfabeto','c-993'),g('J','J','Alfabeto','j','j'),s('Z','Z','Alfabeto','letra-z',undefined,undefined,'Traçar Z no ar')];
+// O alfabeto completo fica disponível para estudo; jogos exigem verbete confirmado.
+export const letters:Sign[]=Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ',word=>knownLetters.find(x=>x.id===word)??entry(word,word,'Alfabeto','https://fonologia.org/libras/','VLibras / referência de alfabeto manual (Fonologia.org)'));
+export const offlineLetters=knownLetters;
 export const categories:Category[]=['Animais','Frutas','Cores','Objetos','Cumprimentos','Emoções','Tecnologia','Alfabeto'];
 export const catalog=[...signs,...letters];
 export const welcome=signs.find(s=>s.id==='hello')!;
 
 // Candidatos: só entram na biblioteca e nos jogos após confirmação no dicionário.
 export const technologyCandidates:Sign[]=[
- ['desktop','Computador'],['keyboard','Teclado'],['mouse','Mouse'],['monitor','Monitor'],['printer','Impressora'],['laptop','Notebook'],['processor','Processador'],['ram','Memória RAM'],['motherboard','Placa-mãe'],['harddrive','HD'],['ssd','SSD'],['router','Roteador'],['networkcable','Cabo de rede'],['usb','Pen drive'],['internet','Internet'],['phone','Celular']
-].map(([id,word])=>entry(id,word,'Tecnologia','https://wiki.vlibras.gov.br/','Dicionário oficial VLibras • verificar sentido e variante'));
+ ['desktop','Computador'],['keyboard','Teclado'],['mouse','Mouse'],['monitor','Monitor'],['printer','Impressora'],['laptop','Notebook'],['processor','Processador'],['ram','Memória RAM'],['motherboard','Placa-mãe'],['harddrive','HD'],['ssd','SSD'],['router','Roteador'],['networkcable','Cabo de rede'],['usb','Pen drive'],['internet','Internet'],['phone','Celular'],
+ ['case','Gabinete'],['gpu','Placa de vídeo'],['psu','Fonte de alimentação'],['fan','Ventoinha'],['heatsink','Dissipador de calor'],['webcam','Webcam'],['scanner','Scanner'],['microphone','Microfone'],['headphones','Fone de ouvido'],['speaker','Caixa de som'],['projector','Projetor'],['tablet','Tablet'],['memorycard','Cartão de memória'],['opticaldisc','CD'],['modem','Modem'],['switch','Switch de rede']
+].map(([id,word])=>entry(id,word,'Tecnologia','https://infolibras.ifbaseabra.edu.br/sinais?categoria_id=1','VLibras / InfoLibras (IFBA) • verificar sentido e variante'));
 export const allCandidates=[...catalog,...technologyCandidates];
 
 export const instructions:Sign[]=[
