@@ -1,120 +1,150 @@
 # Mundo em Sinais — Aprendendo com Libras
 
-Jogo web educativo para o 8º ano, com foco em comunicação visual, colaboração, cultura surda e participação de estudantes surdos e ouvintes.
+> Um jogo educativo para aprender Libras, explorar a computação e aproximar estudantes surdos e ouvintes.
 
-## Instalação
+## Sobre o projeto
 
-Requisitos: Node.js 18 ou 20+ e npm. A conexão à internet é necessária na primeira instalação para baixar as dependências.
+O Mundo em Sinais foi desenvolvido como proposta acadêmica de tecnologia educacional inclusiva do curso de Engenharia de Software. Destina-se especialmente a estudantes do 8º ano do Ensino Fundamental e valoriza a Libras como língua, a aprendizagem visual, a cultura surda e a colaboração.
+
+O jogo apresenta imagens, desafios, um alfabeto manual de A a Z, vocabulário de computação e o avatar 3D do VLibras. Não exige cadastro, câmera, microfone nem áudio. As atividades não têm limite obrigatório de tempo.
+
+## Como abrir o jogo — passo a passo
+
+Estas instruções são para quem nunca utilizou ferramentas de programação. Não é necessário instalar o Git ou o VS Code.
+
+### 1. Instalar o Node.js (somente na primeira vez)
+
+O Node.js é um programa gratuito necessário para iniciar o jogo no computador.
+
+1. Acesse [nodejs.org/pt](https://nodejs.org/pt).
+2. Baixe a versão **LTS** (recomendada) correspondente ao seu sistema. No Windows, escolha o instalador do Windows.
+3. Abra o instalador e siga as instruções, mantendo as opções padrão. No Linux, siga as instruções de instalação indicadas pelo site para a sua distribuição.
+4. Se houver uma janela de terminal aberta, feche-a e abra novamente após a instalação.
+
+### 2. Baixar o jogo
+
+1. Abra o [repositório Mundo em Sinais no GitHub](https://github.com/nataliadsnascimento/mundo_sinais).
+2. Clique no botão verde **Code** (Código).
+3. Clique em **Download ZIP**.
+4. Na pasta Downloads, clique com o botão direito no arquivo ZIP e selecione **Extrair tudo** (Windows) ou **Extrair aqui** (Linux).
+5. Abra a pasta extraída, normalmente chamada `mundo_sinais-main`. Confirme que nela estão os arquivos `package.json` e `README.md` e a pasta `src`.
+
+> Se o repositório estiver privado, será necessário solicitar acesso à equipe. O ZIP da versão atual já contém as atualizações enviadas ao GitHub; não é preciso baixar pacotes de atualização separados.
+
+### 3. Abrir o terminal dentro da pasta do jogo
+
+O terminal é uma janela na qual você pode digitar comandos. Não é necessário saber programar.
+
+**No Windows:** abra a pasta extraída no Explorador de Arquivos. Clique na barra de endereço (na parte de cima da janela), apague o endereço, digite `cmd` e pressione **Enter**. Uma janela de Prompt de Comando será aberta na pasta correta.
+
+**No Linux:** abra a pasta extraída, clique com o botão direito em um espaço vazio e escolha **Abrir no terminal**, se disponível. Outra opção é abrir o terminal, digitar `cd ` (com um espaço no final), arrastar a pasta extraída para a janela do terminal e pressionar Enter.
+
+### 4. Preparar o jogo (somente na primeira vez ou quando houver uma atualização de dependências)
+
+Na janela do terminal, digite ou copie o comando abaixo e pressione **Enter**:
 
 ```bash
 npm install
+```
+
+Esse comando instala automaticamente os arquivos necessários ao funcionamento do jogo. É preciso estar conectado à internet. Aguarde o término e o reaparecimento do cursor do terminal.
+
+### 5. Iniciar o jogo
+
+Na mesma janela, digite:
+
+```bash
 npm run dev
 ```
 
-Abra o endereço mostrado pelo Vite, normalmente `http://localhost:5173`. Para produção: `npm run build` e `npm run preview`. Para testes da lógica: `npm test`.
-
-Stack: React 18, TypeScript, Vite, SVG original e CSS responsivo. CSS próprio e ícones vetoriais substituem Tailwind, Framer Motion e Lucide para manter poucas dependências. LocalStorage guarda XP, fases, estrelas, configurações e medalhas; IndexedDB guarda vídeos/imagens importados. Não há cadastro, câmera, reconhecimento de gestos, serviço pago ou servidor externo de dados do estudante.
-
-## O que está implementado
-
-- Descubra o sinal: quatro alternativas ilustradas, erros permitem nova tentativa, três fases.
-- Memória: 3, 4 ou 6 pares, embaralhamento, virada visual, conferência manual, tentativas e estrelas. Abra a carta de sinal e observe o painel ao lado. Se duas cartas de sinal estiverem abertas, use os botões Sinal 1, Sinal 2 etc. para alternar. O tempo é livre.
-- Qual é a letra?: seis letras de referência (A, C, J, N, P, Z), três fases, complementar à Libras lexical. J e Z requerem vídeo ou demonstração presencial.
-- Missão em dupla: alternância de papéis, pista privada e escolha ilustrada. A pessoa que vai sinalizar vê a imagem e, se necessário, o vídeo. O colega desvia o olhar. O botão esconde a pista; a comunicação é presencial.
-- Aprenda Libras: 13 sinais lexicais em oito categorias e seis letras. Filtros, referências, seleção visual, marcação de estudo e importação de mídias locais.
-- XP, níveis a cada 100 XP, sequência, seis medalhas, três estrelas, histórico e desbloqueio de fases. Acertos valem 20 XP, ou 25 XP em dupla. Erros não retiram XP; podem afetar sequência e estrelas, nunca bloqueiam o jogador. Pular uma rodada não dá pontos nem conclui a fase.
-- Alto contraste, ocultação dos nomes de imagens nos desafios, redução de animações, velocidade de vídeo, navegação por teclado, foco visível, feedback textual/visual e modo de apresentação com espaço lateral para a intérprete.
-
-## Importante: conteúdo de Libras e preparação
-
-**A lógica dos jogos está implementada. O avatar SVG não é um intérprete validado de Libras.** Luna, Kai e Bia são personagens ilustrados; a animação decorativa da Luna na tela inicial é apenas um piscar de olhos. Os vídeos de referência externos estão vinculados quando foi possível identificar a URL direta; não são vídeos incorporados ao ZIP. Não houve acesso ao conteúdo audiovisual para conferir a sinalização, a reprodução, as legendas ou a variante regional. Não se atribui validação linguística a nenhum gesto do avatar. Os campos de parâmetros não confirmados estão explicitamente marcados como não anotados. Ver `docs/REFERENCIAS.md`.
-
-Há duas formas de utilizar o jogo:
-
-### A. Com mediação presencial (padrão)
-
-1. Ative ou confirme **Mediação ativa** no topo da missão.
-2. A pessoa fluente em Libras abre a **Pista privada • mediador** sem que os estudantes vejam a tela. Em projeção, faça isso em um dispositivo ou momento não visível para quem responde. A pista não é uma barreira de privacidade criptográfica; é uma interação cooperativa.
-3. A pessoa apresenta o sinal de forma natural, observando a variante local; clica em **Sinal apresentado** para registrar a apresentação (as alternativas já estão disponíveis). É possível repetir o sinal quantas vezes necessário.
-4. Se não houver pessoa fluente nem mídia, não use a rodada como exercício de Libras. Pule sem pontuar ou volte à biblioteca.
-
-### B. Com vídeos revisados (recomendado para uso autônomo)
-
-1. Abra **Aprender → Preparar vídeos locais**. Confirme autorização e revisão linguística. Importe arquivos de até 40 MB por sinal. Use MP4 (H.264) ou WebM para melhor compatibilidade. Vídeos devem mostrar mãos, rosto e tronco e não revelar a resposta em legendas ou letreiros.
-2. Importe também vídeos de instrução dos cinco modos, gravados e revisados em Libras. O painel de cada fase exibirá a instrução correspondente. Sem eles, as instruções são ícones + português curto e mediação presencial; portanto o requisito de Libras como língua principal ainda depende da preparação.
-3. Para demonstração sem internet, desative **Vídeos online** em Acessibilidade e mantenha os arquivos locais. O navegador deve ser o mesmo, na mesma origem/porta. Importações ficam no IndexedDB; não são enviadas a terceiros. Os links de referência são opcionais e exigem internet.
-4. No desafio, as alternativas ficam liberadas imediatamente, sem exigir término da reprodução. Repetir, pausar e reduzir velocidade são ações do vídeo. Use vídeo para qualquer sinal em que movimento ou expressão sejam essenciais; J e Z não aceitam imagem.
-
-A opção de ocultar palavras é específica para alternativas dos jogos; a biblioteca e comandos ainda possuem português complementar. A cor azul é uma exceção semântica: o próprio significado exige representação cromática, mas acertos e erros também têm ícones e texto. A aplicação não foi certificada conforme WCAG nem avaliada por estudantes surdos.
-
-## Apresentação universitária
-
-Sugestão: deixe a intérprete junto à lateral escolhida em **Acessibilidade → Modo apresentação**; use tela cheia. Demonstre primeiro uma fase de Descubra o sinal com mediação, depois memória e dupla. O modo cooperativo deve valorizar o protagonismo e conhecimento linguístico dos estudantes surdos sem obrigá-los a serem instrutores. Prepare vídeos e ensaie antes da apresentação. Não use a imagem de Luna como exemplo de um sinal.
-
-## Estrutura
+Após pressionar **Enter**, aparecerá um endereço semelhante a este:
 
 ```text
-src/
-  components/          controles, cartas, progresso e acessibilidade
-    avatars/           Luna, rig de mãos e LibrasAvatar
-    games/             Quiz e Memory
-  data/                catálogo, categorias e referências
-  hooks/               funções de persistência
-  pages/               Home, Library e Awards
-  types/               contratos TypeScript
-  utils/               regras de jogos e mídia local
-  styles.css           design e responsividade
-  App.tsx              navegação e estado global
-  main.tsx             entrada React
-public/signs/         pasta reservada para organização de mídia do educador
-  (a importação efetiva acontece na biblioteca)
-docs/                 documentação de referências e validação
-tests/                testes unitários
+Local: http://localhost:5173/
 ```
 
-## Verificação realizada e limites
+Abra o Google Chrome, Microsoft Edge ou Firefox e acesse **[http://localhost:5173](http://localhost:5173)**. Se o terminal mostrar outro endereço ou número de porta, utilize aquele que ele informar.
 
-A execução em ambiente de geração foi limitada: não havia acesso ao registro npm, nem às mídias externas. O TypeScript disponível transpôs os módulos; testes de navegador Chromium foram executados em uma página isolada com um runtime React 16 disponível localmente (adaptador de teste para Fragment), sem navegar para o servidor Vite. Foram concluídos os quatro desafios em mediação, verificadas escrita de progresso em armazenamento simulado, biblioteca, desbloqueio e layout em 390 px. A compilação oficial React 18 + Vite, IndexedDB real, vídeos reais e tela cheia não foram verificadas neste ambiente. Rode `npm install`, `npm run build` e `npm test` na sua máquina e faça o teste com a intérprete. A lista de verificação está em `docs/VALIDACAO.md`.
+A página inicial do Mundo em Sinais será exibida. Mantenha o terminal aberto enquanto estiver jogando.
 
-## Atualização: vídeos reais e VLibras
+### 6. Jogar novamente em outro dia
 
-A biblioteca agora oferece consulta ao widget oficial do VLibras em uma página separada (para não revelar respostas durante os desafios). Requer internet. Abra o botão flutuante, selecione a palavra ou consulte o dicionário. O avatar da ferramenta não é a Luna.
-
-Para preparar vídeos locais, execute com Node 18+ e conexão à internet:
+Não é necessário reinstalar o Node.js nem repetir o download. Abra o terminal na mesma pasta do jogo e execute apenas:
 
 ```bash
-npm run sinais -- --baixar
+npm run dev
 ```
 
-Execute somente se autorizado a baixar os materiais das fontes. O script consulta as referências conhecidas do GoiásLibras/INES, Wikimedia Commons e o índice V-LIBRASIL (UFPE) publicado no repositório de pesquisa https://github.com/DavidVinicius/concatenating-videos-for-sign-language-translation. Usa correspondência exata de termos, sem substituir automaticamente palavras ambíguas. Não garante disponibilidade de todas as entradas. Os arquivos baixados ficam em `revisao-sinais/`, fora da aplicação. Alguns vídeos de pesquisa têm o termo escrito no quadro; não aprove para quizzes se revelarem a resposta. Confira a execução, variante linguística (preferencialmente de Pernambuco), permissão de uso e ausência de legendas reveladoras. Depois ative apenas IDs aprovados:
+Abra novamente o endereço informado no navegador. Para encerrar, feche a página e pressione **Ctrl + C** no terminal.
+
+## Como utilizar o jogo
+
+| Modo | O que fazer |
+| --- | --- |
+| **Aprenda Libras** | Escolha uma categoria ou letra, clique em uma ilustração e observe a sinalização. Utilize os controles para repetir ou ajustar a velocidade. |
+| **Descubra o sinal** | Observe o avatar e escolha a imagem correspondente. É possível responder antes do fim da sinalização e tentar novamente se errar. |
+| **Memória em Libras** | Vire as cartas e encontre os pares formados pelo sinal e pela imagem do seu significado. |
+| **Qual é a letra?** | Observe o alfabeto manual e identifique a letra correspondente. |
+| **Missão em dupla** | Um estudante observa a pista e sinaliza para o colega, que escolhe a imagem. Depois, os papéis são invertidos. |
+| **Conquistas** | Consulte os pontos de experiência, estrelas e medalhas conquistados. |
+
+Na biblioteca, as 26 letras são organizadas na categoria **Alfabeto**. A categoria **Tecnologia** reúne itens como computador, teclado, mouse, monitor, impressora e componentes de hardware, conforme a disponibilidade do dicionário. Não é necessário baixar vídeos separadamente para utilizar o avatar do VLibras.
+
+## Acessibilidade e utilização em sala de aula
+
+Clique no ícone de engrenagem na parte superior da tela para abrir as configurações de acessibilidade.
+
+- **Palavras de apoio:** mostra ou oculta os nomes abaixo das imagens dos desafios.
+- **Alto contraste:** reforça as bordas e o contraste visual.
+- **Reduzir animações:** reduz efeitos decorativos, como confetes e viradas animadas.
+- **Velocidade padrão:** permite ajustar a velocidade de reprodução dos sinais.
+- **Modo apresentação:** reserva uma área lateral na tela para facilitar a organização da projeção junto à intérprete.
+- **Tela cheia:** amplia o espaço disponível para a atividade.
+- **Mediação presencial:** permite que uma pessoa fluente em Libras apresente os sinais.
+
+Sugestão para a aula: abra primeiro a biblioteca, explore os sinais com a turma e depois inicie os desafios. Posicione a intérprete perto da projeção, de modo que os estudantes possam observar a sinalização e o material sem deslocamentos excessivos do olhar.
+
+## Sobre os sinais em Libras
+
+O projeto utiliza o avatar 3D e o dicionário do [VLibras](https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/vlibras), um recurso gratuito. Luna é a mascote ilustrada do jogo e não é apresentada como intérprete de Libras.
+
+- É necessária conexão com a internet para carregar o avatar e consultar o dicionário. O primeiro carregamento pode demorar.
+- As 26 letras aparecem na biblioteca; letras ainda não confirmadas são identificadas e não entram nos desafios automáticos. O vocabulário de tecnologia também depende da disponibilidade dos verbetes.
+- Encontrar uma palavra no dicionário não garante que a sinalização esteja correta para todos os contextos. A professora ou uma pessoa fluente em Libras deve conferir os sinais, especialmente termos técnicos e variantes regionais, antes da atividade.
+- Se o avatar não carregar, utilize um vídeo local autorizado e revisado ou a mediação presencial. Na biblioteca, a opção **Preparar vídeos locais** permite importar materiais e instruções em Libras. Sem esses vídeos, as instruções dos desafios dependem de apoio visual e mediação.
+- O progresso é salvo neste navegador e computador. Ele não é compartilhado automaticamente entre dispositivos ou estudantes.
+
+## Se algo não funcionar
+
+| Problema | Como resolver |
+| --- | --- |
+| O computador diz que `npm` não é reconhecido. | Instale o Node.js LTS e feche e abra o terminal novamente. |
+| Aparece um erro informando que `package.json` não foi encontrado. | Abra o terminal na pasta extraída que contém esse arquivo. |
+| O navegador diz que não foi possível acessar a página. | Confirme que `npm run dev` está em execução e utilize o endereço informado pelo terminal. |
+| O avatar demora ou não aparece. | Confira a conexão com a internet, aguarde o carregamento inicial e tente recarregar a página. Utilize um navegador atualizado com suporte a WebGL; se continuar indisponível, use a mediação presencial. |
+| Um componente de computação não aparece. | O termo pode não estar disponível no dicionário do VLibras. Não é necessário reinstalar o jogo. |
+
+## Para a equipe desenvolvedora
+
+**Tecnologias:** React, TypeScript, Vite, CSS, SVG, LocalStorage, IndexedDB e integração com VLibras.
+
+Comandos adicionais (não necessários para jogar):
 
 ```bash
-npm run sinais -- --ativar banana dog J
+npm test                         # Testes unitários
+npm run build                    # Verificação TypeScript e build
+node scripts/verificar-vlibras.mjs # Consulta ao dicionário
 ```
 
-O exemplo não declara os três sinais previamente revisados: substitua pelos IDs que efetivamente aprovou. `npm run sinais` lista os IDs. O script gera `public/signs/approved.json` e copia os vídeos aprovados; recarregue a página. Os jogos usam esses vídeos automaticamente, inclusive sem internet. Importações anteriores pela biblioteca têm prioridade. Arquivos de terceiros estão no `.gitignore`; não os publique sem autorização. A consulta automática pode falhar por indisponibilidade das fontes. Nesse caso, importe material autorizado pela interface.
+Documentação complementar:
 
-Referências: https://www.vlibras.gov.br/doc/widget/installation/webpageintegration.html ; https://libras.cin.ufpe.br/ ; https://goiaslibras.educacao.go.gov.br/ ; https://commons.wikimedia.org/wiki/File:Libras-cachorro.ogv (Fred Maranhão, CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/).
+- [Referências dos sinais](docs/REFERENCIAS.md)
+- [Integração com VLibras](docs/VLIBRAS.md)
+- [Lista de verificações e validação](docs/VALIDACAO.md)
+- [Histórico técnico das versões e preparação de mídias](docs/GUIA-TECNICO.md)
 
-## Atualização: avatar VLibras integrado aos desafios
+**Limitações:** a disponibilidade dos servidores externos, a revisão linguística e a avaliação de acessibilidade com os estudantes devem ser verificadas antes da apresentação. O jogo não substitui a atuação de profissionais de Libras.
 
-O jogo usa por padrão o avatar 3D oficial, com consulta direta ao dicionário nacional de sinais. Não é mais necessário executar `npm run sinais -- --baixar` para tentar usar o avatar. Os vídeos existentes continuam disponíveis pelo botão **Usar vídeo local / mediação** ou ao desativar **Avatar VLibras** nas configurações.
+---
 
-- Execute `npm run dev` e abra a biblioteca ou um desafio.
-- Aguarde o carregamento e pressione Reproduzir. Selecione Hosana, Ícaro ou Guga, velocidade, pausa e repetição.
-- Para diagnóstico do dicionário: `node scripts/verificar-vlibras.mjs`.
-- Leia [docs/VLIBRAS.md](docs/VLIBRAS.md) para fontes, arquitetura, testes e limitações. A reprodução real e a revisão linguística precisam ser verificadas no seu navegador.
-
-## Atualização de desempenho e computação
-
-- Respostas disponíveis desde o começo da rodada. O avatar inicia automaticamente nos desafios e mantém o mesmo player WebGL entre rodadas; a primeira inicialização e o download de cada animação ainda dependem do VLibras.
-- Sala de aula e Bem-vindo foram removidos; Oi é o sinal inicial.
-- O catálogo consulta a árvore oficial na abertura e inclui novos termos de tecnologia somente se houver verbete completo. Se a consulta falhar, usa os 17 verbetes anteriormente encontrados pelo educador. A primeira fase de Descubra o sinal e as missões de memória/dupla priorizam tecnologia quando há itens suficientes.
-- `node scripts/verificar-vlibras.mjs` lista os candidatos encontrados e ausentes. A disponibilidade não valida o sentido de homônimos como Mouse e Monitor; confira com a intérprete antes da atividade.
-- Não é preciso apagar o progresso nem baixar vídeos novamente.
-
-### Expansão do alfabeto e hardware
-
-A biblioteca apresenta A–Z em ordem alfabética. Letras não confirmadas são identificadas e podem receber vídeos revisados; para preservar o movimento, a importação de letras exige vídeo. Apenas verbetes encontrados no dicionário entram nos novos desafios (em modo offline, mantém-se o catálogo anterior).
-
-São 32 candidatos de tecnologia, além de Informática, com ilustrações próprias. Os candidatos não encontrados são omitidos da biblioteca e dos jogos. Consulte `node scripts/verificar-vlibras.mjs` para ver a cobertura real. A existência de um verbete não garante a acepção técnica; confira com uma pessoa fluente em Libras antes da aula. Referência complementar: [InfoLibras IFBA](https://infolibras.ifbaseabra.edu.br/sinais?categoria_id=1).
+Projeto acadêmico — Engenharia de Software | Educação inclusiva, comunicação e tecnologia.
