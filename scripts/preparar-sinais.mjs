@@ -4,14 +4,14 @@ import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const review=resolve(root,'revisao-sinais'), dest=resolve(root,'public/signs');
 const args=process.argv.slice(2);
-const labels={apple:'Maçã',banana:'Banana',grape:'Uva',watermelon:'Melancia',cat:'Gato',dog:'Cachorro',blue:'Azul',classroom:'Sala de aula',eraser:'Borracha',hello:'Oi',welcome:'Bem-vindo',happy:'Feliz',computer:'Informática',A:'Letra A',P:'Letra P',N:'Letra N',C:'Letra C',J:'Letra J',Z:'Letra Z'};
+const labels={apple:'Maçã',banana:'Banana',grape:'Uva',watermelon:'Melancia',cat:'Gato',dog:'Cachorro',blue:'Azul',eraser:'Borracha',hello:'Oi',happy:'Feliz',computer:'Informática',A:'Letra A',P:'Letra P',N:'Letra N',C:'Letra C',J:'Letra J',Z:'Letra Z'};
 const gov='https://goiaslibras.educacao.go.gov.br/';
 const index='https://raw.githubusercontent.com/DavidVinicius/concatenating-videos-for-sign-language-translation/main/v-librasil.json';
 const ufpe='https://libras.cin.ufpe.br/';
 const norm=x=>String(x).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[-_]/g,' ').replace(/\s+/g,' ').trim();
 const entries={};
 function add(id,url,reference,source){(entries[id]??=[]).push({url,reference,source});}
-for(const [id,slug,file] of [['banana','banana','banana'],['hello','oi','oi'],['welcome','bem-vindo','bem_vindo'],['P','p','p'],['N','n','n'],['J','j','j']])add(id,gov+'api/media/ines/palavras/videos/'+file+'Sm_Prog001.mp4',gov+'sinal/'+slug,'GoiásLibras / INES');
+for(const [id,slug,file] of [['banana','banana','banana'],['hello','oi','oi'],['P','p','p'],['N','n','n'],['J','j','j']])add(id,gov+'api/media/ines/palavras/videos/'+file+'Sm_Prog001.mp4',gov+'sinal/'+slug,'GoiásLibras / INES');
 add('dog','https://upload.wikimedia.org/wikipedia/commons/d/d3/Libras-cachorro.ogv','https://commons.wikimedia.org/wiki/File:Libras-cachorro.ogv','Fred Maranhão • CC BY-SA 3.0');
 for(const [id,number,file] of [['watermelon',1276,'20210128062543_60132bd750a82.mp4'],['cat',279,'20201224083723_5fe47d73b5f6e.mp4'],['blue',223,'20201224074815_5fe471ef54975.mp4'],['eraser',961,'20210127111641_601175c91f167.mp4'],['happy',584,'20210117051131_600499f381087.mp4']])add(id,ufpe+'storage/videos/'+file,ufpe+'sign/'+number,'V-LIBRASIL / UFPE');
 async function get(url){return fetch(url,{signal:AbortSignal.timeout(20000),headers:{'User-Agent':'MundoEmSinais/1.1 (educational local preparation)'}});}

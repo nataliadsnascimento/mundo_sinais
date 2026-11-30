@@ -33,3 +33,8 @@ export function loadDictionary():Promise<TrieNode>{
 export async function resolveGloss(sign:Sign):Promise<string|null>{const root=await loadDictionary();return candidates(sign).find(g=>hasSign(root,g))??null;}
 export function command(method:string,params?:string|number){return {type:'unity',object:'PlayerManager',method,params};}
 export function playingState(data:unknown){if(!Array.isArray(data)||data.length<4)return null;const bool=(x:unknown)=>x===true||x==='True';return {playing:bool(data[0]),paused:bool(data[1]),loading:bool(data[3])};}
+
+export async function availableCatalog(entries:Sign[]):Promise<Sign[]>{
+ const root=await loadDictionary();
+ return entries.filter(sign=>candidates(sign).some(g=>hasSign(root,g)));
+}

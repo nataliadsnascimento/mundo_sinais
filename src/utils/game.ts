@@ -10,3 +10,9 @@ export function correct(p:Progress,points=20):Progress{const streak=p.streak+1;r
 export function finish(p:Progress,key:string,stars:number):Progress{return award({...p,phases:{...p.phases,[key]:Math.max(p.phases[key]||0,stars)}});}
 export function load<T>(key:string,fallback:T):T{try{const raw=localStorage.getItem(key);return raw?{...fallback,...JSON.parse(raw)}:fallback;}catch{return fallback;}}
 export function save(key:string,value:unknown){try{localStorage.setItem(key,JSON.stringify(value));}catch{/* storage blocked: session remains playable */}}
+
+// A missão começa por computação quando houver vocabulário suficiente.
+export function technologyPool(pool:Sign[],minimum:number):Sign[]{
+ const tech=pool.filter(s=>s.category==='Tecnologia');
+ return tech.length>=minimum?tech:pool;
+}

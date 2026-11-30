@@ -14,12 +14,18 @@ s('watermelon','Melancia','Frutas','melancia','Duas mãos como se segurassem uma
 s('cat','Gato','Animais','gato',undefined,'Perto do nariz','Movimento bilateral semelhante a bigodes'),
 entry('dog','Cachorro','Animais','https://commons.wikimedia.org/wiki/File:Libras-cachorro.ogv','Fred Maranhão / Wikimedia Commons, CC BY-SA 3.0','https://upload.wikimedia.org/wikipedia/commons/d/d3/Libras-cachorro.ogv'),
 s('blue','Azul','Cores','azul','Pinça indicador e polegar, demais dedos fechados',undefined,'Abrir e fechar a pinça'),
-g('classroom','Sala de aula','Escola','sala-de-aula'),g('eraser','Borracha','Objetos','borracha'),g('hello','Oi','Cumprimentos','oi','oi'),g('welcome','Bem-vindo','Cumprimentos','bem-vindo','bem_vindo'),g('happy','Feliz','Emoções','feliz1'),s('computer','Informática','Tecnologia','informatica'),
+g('eraser','Borracha','Objetos','borracha'),g('hello','Oi','Cumprimentos','oi','oi'),g('happy','Feliz','Emoções','feliz1'),s('computer','Informática','Tecnologia','informatica'),
 ];
 export const letters:Sign[]=[s('A','A','Alfabeto','letra-a'),g('P','P','Alfabeto','p','p'),g('N','N','Alfabeto','n','n'),g('C','C','Alfabeto','c-993'),g('J','J','Alfabeto','j','j'),s('Z','Z','Alfabeto','letra-z',undefined,undefined,'Traçar Z no ar')];
-export const categories:Category[]=['Animais','Frutas','Cores','Escola','Objetos','Cumprimentos','Emoções','Tecnologia','Alfabeto'];
+export const categories:Category[]=['Animais','Frutas','Cores','Objetos','Cumprimentos','Emoções','Tecnologia','Alfabeto'];
 export const catalog=[...signs,...letters];
-export const welcome=signs.find(s=>s.id==='welcome')!;
+export const welcome=signs.find(s=>s.id==='hello')!;
+
+// Candidatos: só entram na biblioteca e nos jogos após confirmação no dicionário.
+export const technologyCandidates:Sign[]=[
+ ['desktop','Computador'],['keyboard','Teclado'],['mouse','Mouse'],['monitor','Monitor'],['printer','Impressora'],['laptop','Notebook'],['processor','Processador'],['ram','Memória RAM'],['motherboard','Placa-mãe'],['harddrive','HD'],['ssd','SSD'],['router','Roteador'],['networkcable','Cabo de rede'],['usb','Pen drive'],['internet','Internet'],['phone','Celular']
+].map(([id,word])=>entry(id,word,'Tecnologia','https://wiki.vlibras.gov.br/','Dicionário oficial VLibras • verificar sentido e variante'));
+export const allCandidates=[...catalog,...technologyCandidates];
 
 export const instructions:Sign[]=[
   ['discover','Descubra o sinal'],['memory','Memória em Libras'],['letters','Qual é a letra?'],['pair','Missão em dupla'],['library','Aprenda Libras']
