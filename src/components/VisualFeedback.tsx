@@ -1,0 +1,1 @@
+import React from 'react';import Icon from './Icon';export default function VisualFeedback({kind}:{kind:'right'|'wrong'|null}){return <div className={`feedback ${kind||''}`} role="status" aria-live="polite">{kind&&<><Icon name={kind==='right'?'check':'repeat'} size={26}/><strong>{kind==='right'?'Muito bem!':'Tente outra vez.'}</strong></>}</div>}

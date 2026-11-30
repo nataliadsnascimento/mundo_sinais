@@ -1,0 +1,1 @@
+Não há mídia linguística incluída nesta pasta. Importe arquivos autorizados e revisados pela tela Aprenda Libras > Preparar vídeos locais. Os arquivos importados são armazenados pelo navegador, não nesta pasta.

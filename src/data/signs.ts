@@ -1,0 +1,26 @@
+import {Category,Sign} from '../types';
+const go='https://goiaslibras.educacao.go.gov.br/sinal/';
+const sing='https://www.singlibras.com/dicionario/';
+const video='https://goiaslibras.educacao.go.gov.br/api/media/ines/palavras/videos/';
+const pending='Não anotado: conferir vídeo com sinalizante fluente.';
+function entry(id:string,word:string,category:Category,reference:string,source:string,clip?:string,hand=pending,location=pending,movement=pending,expression=pending,orientation=pending):Sign{return {id,word,category,reference,source,video:clip,hand,location,movement,expression,orientation,validation:'referência publicada; revisão local pendente',avatarStatus:'pendente'};}
+const g=(id:string,word:string,category:Category,slug:string,clip?:string)=>entry(id,word,category,go+slug,'GoiásLibras / SEDUC-GO',clip?video+clip+'Sm_Prog001.mp4':undefined);
+const s=(id:string,word:string,category:Category,slug:string,hand?:string,location?:string,movement?:string,expression?:string)=>entry(id,word,category,sing+slug,'Sing Libras',undefined,hand,location,movement,expression);
+export const signs:Sign[]=[
+entry('apple','Maçã','Frutas',sing+'maca','Sing Libras / GoiásLibras (verbete maçã)',undefined,'Mão em C','Próximo à boca',pending,pending,'Palma voltada para a boca'),
+g('banana','Banana','Frutas','banana','banana'),
+s('grape','Uva','Frutas','uva','Duas mãos em pinça, outros dedos abertos','Boca','Uma mão se aproxima da boca'),
+s('watermelon','Melancia','Frutas','melancia','Duas mãos como se segurassem uma fatia','Diante da boca','Deslocamento lateral','Movimento de boca associado'),
+s('cat','Gato','Animais','gato',undefined,'Perto do nariz','Movimento bilateral semelhante a bigodes'),
+entry('dog','Cachorro','Animais','https://commons.wikimedia.org/wiki/File:Libras-cachorro.ogv','Fred Maranhão / Wikimedia Commons, CC BY-SA 3.0'),
+s('blue','Azul','Cores','azul','Pinça indicador e polegar, demais dedos fechados',undefined,'Abrir e fechar a pinça'),
+g('classroom','Sala de aula','Escola','sala-de-aula'),g('eraser','Borracha','Objetos','borracha'),g('hello','Oi','Cumprimentos','oi','oi'),g('welcome','Bem-vindo','Cumprimentos','bem-vindo','bem_vindo'),g('happy','Feliz','Emoções','feliz1'),s('computer','Informática','Tecnologia','informatica'),
+];
+export const letters:Sign[]=[s('A','A','Alfabeto','letra-a'),g('P','P','Alfabeto','p','p'),g('N','N','Alfabeto','n','n'),g('C','C','Alfabeto','c-993'),g('J','J','Alfabeto','j'),s('Z','Z','Alfabeto','letra-z',undefined,undefined,'Traçar Z no ar')];
+export const categories:Category[]=['Animais','Frutas','Cores','Escola','Objetos','Cumprimentos','Emoções','Tecnologia','Alfabeto'];
+export const catalog=[...signs,...letters];
+export const welcome=signs.find(s=>s.id==='welcome')!;
+
+export const instructions:Sign[]=[
+  ['discover','Descubra o sinal'],['memory','Memória em Libras'],['letters','Qual é a letra?'],['pair','Missão em dupla'],['library','Aprenda Libras']
+].map(([id,word])=>entry('instruction-'+id,word,'Cumprimentos','https://dicionario.ines.gov.br/','Instrução do jogo • gravação local a revisar'));
